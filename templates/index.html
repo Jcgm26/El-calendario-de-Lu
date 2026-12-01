@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ titulo }}</title>
+  <style>
+    :root {
+      --bg-top: #fff6f4;
+      --bg-bottom: #f7efe8;
+      --card: #fffdf9;
+      --ink: #2b1d20;
+      --muted: #7a6267;
+      --accent: #b83244;
+      --accent-dark: #8e2130;
+      --accent-soft: #fde8ec;
+      --gold: #c89b3c;
+      --gold-soft: #fdf5e2;
+      --locked: #f3ecee;
+      --border: #ecd6dc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 28px 16px 70px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Copos de nieve decorativos sin interferir con clics */
+    .nieve-capa {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .copo {
+      position: absolute;
+      top: -24px;
+      color: rgba(200, 155, 60, 0.45);
+      user-select: none;
+      animation: caer linear infinite;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-24px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      85% {
+        opacity: 0.75;
+      }
+      100% {
+        transform: translateY(105vh) translateX(22px) rotate(220deg);
+        opacity: 0;
+      }
+    }
+
+    .contenedor-principal {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      max-width: 980px;
+      margin: 0 auto 30px;
+      text-align: center;
+      background: rgba(255, 253, 249, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(184, 50, 68, 0.08);
+    }
+
+    .etiqueta-navidad {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #8c6719;
+      border: 1px solid rgba(200, 155, 60, 0.45);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    header h1 {
+      font-size: clamp(1.65rem, 4vw, 2.45rem);
+      color: var(--accent);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 620px;
+      margin: 0 auto 14px;
+    }
+
+    .barra-guirnalda {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+
+    .contador-dias {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .grid {
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 16px;
+    }
+
+    .casilla {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 152px;
+      position: relative;
+      box-shadow: 0 6px 16px rgba(43, 29, 32, 0.05);
+    }
+
+    .casilla:not(.bloqueada)::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16px;
+      right: 16px;
+      height: 3px;
+      border-radius: 0 0 8px 8px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+    }
+
+    .casilla:hover:not(.bloqueada) {
+      transform: translateY(-4px);
+      border-color: rgba(184, 50, 68, 0.45);
+      box-shadow: 0 14px 26px rgba(184, 50, 68, 0.14);
+    }
+
+    .casilla.bloqueada {
+      background: var(--locked);
+      border-style: dashed;
+      cursor: not-allowed;
+      opacity: 0.85;
+      box-shadow: none;
+    }
+
+    .casilla-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dia-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .casilla.bloqueada .dia-num {
+      color: var(--muted);
+    }
+
+    .insignia-tipo {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #876317;
+      border: 1px solid rgba(200, 155, 60, 0.35);
+      white-space: nowrap;
+    }
+
+    .casilla.bloqueada .insignia-tipo {
+      background: #e7dfe2;
+      color: var(--muted);
+      border-color: transparent;
+    }
+
+    .titulo-dia {
+      font-size: 0.96rem;
+      font-weight: 600;
+      margin: 10px 0;
+      line-height: 1.35;
+    }
+
+    .estado {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .casilla:not(.bloqueada) .estado {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    /* Ventana modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 14, 18, 0.62);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.abierto {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: 22px;
+      max-width: 550px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 26px 24px;
+      position: relative;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .cerrar:hover {
+      background: #f9cfd7;
+    }
+
+    .modal h2 {
+      color: var(--accent);
+      margin-bottom: 12px;
+      padding-right: 40px;
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+
+    .modal p {
+      line-height: 1.6;
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .media-box img,
+    .media-box video,
+    .media-box audio {
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .aviso-bloqueo {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      border: 1px solid rgba(184, 50, 68, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="nieve-capa" id="nieve-capa" aria-hidden="true"></div>
+
+  <div class="contenedor-principal">
+    <header>
+      <div class="etiqueta-navidad">✨ Diciembre · 24 Días de Sorpresas</div>
+      <h1>{{ titulo }}</h1>
+      <p>Cada día guarda un detalle hecho con cariño. Toca una casilla disponible para abrirla.</p>
+      <div class="barra-guirnalda" aria-hidden="true">
+        <span>🎄</span><span>✨</span><span>🎁</span><span>⭐</span><span>❄️</span><span>🎁</span><span>🎄</span>
+      </div>
+      <div class="contador-dias" id="contador-dias"></div>
+    </header>
+
+    <main class="grid" id="grid-dias"></main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="cerrar" id="btn-cerrar" aria-label="Cerrar">✕</button>
+      <h2 id="modal-titulo"></h2>
+      <div id="modal-cuerpo"></div>
+    </div>
+  </div>
+
+  <script>
+    const diasData = {{ dias | tojson }};
+    const grid = document.getElementById("grid-dias");
+    const contadorEl = document.getElementById("contador-dias");
+    const backdrop = document.getElementById("modal-backdrop");
+    const modalTitulo = document.getElementById("modal-titulo");
+    const modalCuerpo = document.getElementById("modal-cuerpo");
+    const btnCerrar = document.getElementById("btn-cerrar");
+    const nieveCapa = document.getElementById("nieve-capa");
+
+    const desbloqueadosCount = diasData.filter((d) => d.desbloqueado).length;
+    contadorEl.textContent = `🎁 ${desbloqueadosCount} de ${diasData.length} sorpresas desbloqueadas`;
+
+    function etiquetaTipo(item) {
+      if (!item.desbloqueado) return "🔒 Cerrado";
+      if (item.tipo === "imagen") return "📷 Foto";
+      if (item.tipo === "video") return "🎬 Video";
+      if (item.tipo === "audio") return "🎵 Audio";
+      return "💌 Nota";
+    }
+
+    function renderizarMedia(item) {
+      if (!item.archivo) return "";
+      if (item.tipo === "imagen") {
+        return `<div class="media-box"><img src="${item.archivo}" alt="${item.titulo}" /></div>`;
+      }
+      if (item.tipo === "video") {
+        return `<div class="media-box"><video controls preload="metadata" src="${item.archivo}"></video></div>`;
+      }
+      if (item.tipo === "audio") {
+        return `<div class="media-box"><audio controls preload="metadata" src="${item.archivo}"></audio></div>`;
+      }
+      return "";
+    }
+
+    function abrirDia(item) {
+      modalTitulo.textContent = item.titulo;
+      if (!item.desbloqueado) {
+        modalCuerpo.innerHTML = `
+          <div class="aviso-bloqueo">
+            🎄 Esta sorpresa aún está bajo el árbol y se abre el <strong>${item.fecha_desbloqueo}</strong>.
+          </div>
+        `;
+      } else {
+        const mensajeHtml = item.mensaje ? `<p>${item.mensaje}</p>` : "";
+        modalCuerpo.innerHTML = `${mensajeHtml}${renderizarMedia(item)}`;
+      }
+      backdrop.classList.add("abierto");
+    }
+
+    function cerrarModal() {
+      backdrop.classList.remove("abierto");
+      const media = modalCuerpo.querySelector("video, audio");
+      if (media) media.pause();
+    }
+
+    diasData.forEach((item) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `casilla ${item.desbloqueado ? "" : "bloqueada"}`;
+      btn.innerHTML = `
+        <div class="casilla-top">
+          <span class="dia-num">Día ${item.dia}</span>
+          <span class="insignia-tipo">${etiquetaTipo(item)}</span>
+        </div>
+        <span class="titulo-dia">${item.desbloqueado ? item.titulo : "Sorpresa por abrir"}</span>
+        <span class="estado">${item.desbloqueado ? "✨ Abrir detalle" : "⏳ Disponible el " + item.fecha_desbloqueo}</span>
+      `;
+      btn.addEventListener("click", () => abrirDia(item));
+      grid.appendChild(btn);
+    });
+
+    // Copos suaves en segundo plano
+    const simbolosNieve = ["❄", "✦", "·"];
+    for (let i = 0; i < 18; i++) {
+      const copo = document.createElement("span");
+      copo.className = "copo";
+      copo.textContent = simbolosNieve[i % simbolosNieve.length];
+      copo.style.left = `${(i * 5.7) % 100}%`;
+      copo.style.fontSize = `${12 + (i % 4) * 4}px`;
+      copo.style.animationDuration = `${9 + (i % 6) * 2.2}s`;
+      copo.style.animationDelay = `${-(i * 1.3)}s`;
+      nieveCapa.appendChild(copo);
+    }
+
+    btnCerrar.addEventListener("click", cerrarModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) cerrarModal();
+    });
+  </script>
+</body>
+</html>
