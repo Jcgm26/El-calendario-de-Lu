@@ -1,55 +1,56 @@
 import json
 import shutil
-from datetime import date
 from pathlib import Path
-from jinja2 import Template
+from jinja2 import Environment, FileSystemLoader
 
-BASE_DIR = Path(__file__).parent
-DATA_PATH = BASE_DIR / "data" / "dias.json"
-TEMPLATE_PATH = BASE_DIR / "templates" / "index.html"
+BASE_DIR = Path(__file__).resolve().parent
+DATA_FILE = BASE_DIR / "data" / "dias.json"
+TEMPLATES_DIR = BASE_DIR / "templates"
 ASSETS_DIR = BASE_DIR / "assets"
-OUT_DIR = BASE_DIR / "docs"
+DOCS_DIR = BASE_DIR / "docs"
+DOCS_DATA_DIR = DOCS_DIR / "data"
+DOCS_ASSETS_DIR = DOCS_DIR / "assets"
 
 
-def cargar_dias(ruta: Path) -> list[dict]:
-    with ruta.open("r", encoding="utf-8") as f:
-        return json.load(f)
+def main():
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        raw_data = json.load(f)
 
+    if isinstance(raw_data, list):
+        titulo = "El Calendario de Lu"
+        dias = raw_data
+        json_para_docs = {"titulo": titulo, "dias": dias}
+    else:
+        titulo = raw_data.get("titulo", "El Calendario de Lu")
+        dias = raw_data.get("dias", [])
+        json_para_docs = {"titulo": titulo, "dias": dias}
 
-def marcar_desbloqueo(dias: list[dict], fecha_referencia: date) -> list[dict]:
-    procesados = []
-    for item in dias:
-        fecha_dia = date.fromisoformat(item["fecha_desbloqueo"])
-        copia = dict(item)
-        copia["desbloqueado"] = fecha_referencia >= fecha_dia
-        procesados.append(copia)
-    return procesados
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    DOCS_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
+    # Guardar dias.json normalizado en docs/data/dias.json para lectura en vivo
+    with open(DOCS_DATA_DIR / "dias.json", "w", encoding="utf-8") as f:
+        json.dump(json_para_docs, f, ensure_ascii=False, indent=2)
 
-def copiar_assets() -> None:
-    destino_assets = OUT_DIR / "assets"
-    if destino_assets.exists():
-        shutil.rmtree(destino_assets)
+    # Copiar carpeta assets a docs/assets
     if ASSETS_DIR.exists():
-        shutil.copytree(ASSETS_DIR, destino_assets)
+        if DOCS_ASSETS_DIR.exists():
+            shutil.rmtree(DOCS_ASSETS_DIR)
+        shutil.copytree(ASSETS_DIR, DOCS_ASSETS_DIR)
 
+    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)))
+    template = env.get_template("index.html")
 
-def generar_sitio(fecha_referencia: date | None = None) -> None:
-    if fecha_referencia is None:
-        fecha_referencia = date.today()
-
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    dias = marcar_desbloqueo(cargar_dias(DATA_PATH), fecha_referencia)
-    template = Template(TEMPLATE_PATH.read_text(encoding="utf-8"))
-
-    html_final = template.render(
+    html = template.render(
+        titulo=titulo,
         dias=dias,
-        titulo="Nuestro Calendario de Adviento",
     )
-    (OUT_DIR / "index.html").write_text(html_final, encoding="utf-8")
-    copiar_assets()
-    print(f"Listo: generado {OUT_DIR / 'index.html'} para la fecha {fecha_referencia}")
+
+    with open(DOCS_DIR / "index.html", "w", encoding="utf-8") as f:
+        f.write(html)
+
+    print("Compilacion completada en docs/")
 
 
 if __name__ == "__main__":
-    generar_sitio()
+    main()

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestro Calendario de Adviento</title>
+  <title>El Calendario de Lu</title>
   <style>
     :root {
       --bg-top: #fff6f4;
@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* Copos de nieve decorativos sin interferir con clics */
     .nieve-capa {
       position: fixed;
       inset: 0;
@@ -54,12 +53,8 @@
         transform: translateY(-24px) translateX(0) rotate(0deg);
         opacity: 0;
       }
-      15% {
-        opacity: 0.85;
-      }
-      85% {
-        opacity: 0.75;
-      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
       100% {
         transform: translateY(105vh) translateX(22px) rotate(220deg);
         opacity: 0;
@@ -231,7 +226,6 @@
       font-weight: 600;
     }
 
-    /* Ventana modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -321,7 +315,7 @@
   <div class="contenedor-principal">
     <header>
       <div class="etiqueta-navidad">✨ Diciembre · 24 Días de Sorpresas</div>
-      <h1>Nuestro Calendario de Adviento</h1>
+      <h1>El Calendario de Lu</h1>
       <p>Cada día guarda un detalle hecho con cariño. Toca una casilla disponible para abrirla.</p>
       <div class="barra-guirnalda" aria-hidden="true">
         <span>🎄</span><span>✨</span><span>🎁</span><span>⭐</span><span>❄️</span><span>🎁</span><span>🎄</span>
@@ -341,7 +335,7 @@
   </div>
 
   <script>
-    const diasData = [{"archivo": "assets/fotos/dia01.jpg", "desbloqueado": true, "dia": 1, "fecha_desbloqueo": "2026-12-01", "mensaje": "Hoy empieza diciembre y quer\u00eda regalarte este espacio d\u00eda a d\u00eda. Gracias por estar.", "tipo": "imagen", "titulo": "D\u00eda 1 \u2014 Comienza la cuenta regresiva y que mejor que recordando nuestra primera foto"}, {"desbloqueado": false, "dia": 2, "fecha_desbloqueo": "2026-12-02", "mensaje": "Lo que m\u00e1s me gusta de nosotros est\u00e1 en los d\u00edas tranquilos y la sensaci\u00f3n de hogar al estar juntos.", "tipo": "texto", "titulo": "D\u00eda 2 \u2014 Simplemente nosotros"}, {"desbloqueado": false, "dia": 3, "fecha_desbloqueo": "2026-12-03", "mensaje": "A veces basta con un mensaje o una mirada tuya para alegrarme el d\u00eda por completo.", "tipo": "texto", "titulo": "D\u00eda 3 \u2014 Esc\u00fachame un segundo"}, {"archivo": "assets/fotos/dia04.jpg", "desbloqueado": false, "dia": 4, "fecha_desbloqueo": "2026-12-04", "mensaje": "Hay d\u00edas que quedan marcados en nuestro libro que marcan el fortalecimiento de nuestra historia", "tipo": "imagen", "titulo": "D\u00eda 4 \u2014 Momentos que unen"}, {"archivo": "assets/videos/dia05.mp4", "desbloqueado": false, "dia": 5, "fecha_desbloqueo": "2026-12-05", "mensaje": "Un instante que me llena de orgullo.", "tipo": "video", "titulo": "D\u00eda 5 \u2014 Cumpliendo sue\u00f1os"}, {"archivo": "assets/audios/dia06.mp3", "desbloqueado": false, "dia": 6, "fecha_desbloqueo": "2026-12-06", "mensaje": "Un audio corto para alegrarte el d\u00eda.", "tipo": "audio", "titulo": "D\u00eda 6 \u2014 Dale play"}, {"archivo": "assets/fotos/dia07.jpg", "desbloqueado": false, "dia": 7, "fecha_desbloqueo": "2026-12-07", "mensaje": "Hay detalles que quedan guardados en el coraz\u00f3n para siempre", "tipo": "imagen", "titulo": "D\u00eda 7 \u2014 Hoy te pienso"}, {"archivo": "assets/fotos/dia08.jpg", "desbloqueado": false, "dia": 8, "fecha_desbloqueo": "2026-12-08", "mensaje": "Otra de mis favoritas en la galer\u00eda. Nuestro primer fin de a\u00f1o juntos", "tipo": "imagen", "titulo": "D\u00eda 8 \u2014 Nuestra historia"}, {"archivo": "assets/fotos/dia09.jpg", "desbloqueado": false, "dia": 9, "fecha_desbloqueo": "2026-12-09", "mensaje": "El d\u00eda donde nuestros sue\u00f1os se iban materializando.", "tipo": "imagen", "titulo": "D\u00eda 9 \u2014 Cumpliendo un sue\u00f1o"}, {"archivo": "assets/videos/dia10.mp4", "desbloqueado": false, "dia": 10, "fecha_desbloqueo": "2026-12-10", "mensaje": "Hoy es un d\u00eda para celebrar 26 veces te amo, PD: hay un regalo para ti", "tipo": "video", "titulo": "D\u00eda 10 \u2014 Por siempre y para siempre"}, {"archivo": "assets/fotos/dia11.jpg", "desbloqueado": false, "dia": 11, "fecha_desbloqueo": "2026-12-11", "mensaje": "Vivir primeras veces a tu lado siempre ser\u00e1 un tesoro.", "tipo": "imagen", "titulo": "D\u00eda 11 \u2014 Un momento inolvidable"}, {"archivo": "assets/fotos/dia12.jpg", "desbloqueado": false, "dia": 12, "fecha_desbloqueo": "2026-12-12", "mensaje": "Camilo te invita a una cita donde la imaginaci\u00f3n puede volar", "tipo": "imagen", "titulo": "D\u00eda 12 \u2014 Una cita pendiente"}, {"archivo": "assets/audios/dia13.mp3", "desbloqueado": false, "dia": 13, "fecha_desbloqueo": "2026-12-13", "mensaje": "Ya vamos avanzando en diciembre y cada d\u00eda se siente m\u00e1s especial.", "tipo": "audio", "titulo": "D\u00eda 13 \u2014 Just listen"}, {"archivo": "assets/fotos/dia14.jpg", "desbloqueado": false, "dia": 14, "fecha_desbloqueo": "2026-12-14", "mensaje": "En tu d\u00eda de descanso, yo me encargo", "tipo": "imagen", "titulo": "D\u00eda 14 \u2014 T\u00fa no te muevas, yo me encargo"}, {"archivo": "assets/fotos/dia15.jpg", "desbloqueado": false, "dia": 15, "fecha_desbloqueo": "2026-12-15", "mensaje": "Eres la m\u00e1s hermosa del universo, siempre.", "tipo": "imagen", "titulo": "D\u00eda 15 \u2014 Simplemente me encantas"}, {"desbloqueado": false, "dia": 16, "fecha_desbloqueo": "2026-12-16", "mensaje": "Gracias por tu paciencia, tu cari\u00f1o y por hacer los d\u00edas m\u00e1s bonitos.", "tipo": "texto", "titulo": "D\u00eda 16 \u2014 Agradecimiento"}, {"archivo": "assets/fotos/dia17.jpg", "desbloqueado": false, "dia": 17, "fecha_desbloqueo": "2026-12-17", "mensaje": "Nunca puede faltar una cartita", "tipo": "imagen", "titulo": "D\u00eda 17 \u2014 Con amor"}, {"archivo": "assets/fotos/dia18.jpg", "desbloqueado": false, "dia": 18, "fecha_desbloqueo": "2026-12-18", "mensaje": "Una invitaci\u00f3n especial, un momento \u00fanico.", "tipo": "imagen", "titulo": "D\u00eda 18 \u2014 No faltes"}, {"archivo": "assets/fotos/dia19.jpg", "desbloqueado": false, "dia": 19, "fecha_desbloqueo": "2026-12-19", "mensaje": "Cumplir sue\u00f1os siempre ser\u00e1 \u00e9pico.", "tipo": "imagen", "titulo": "D\u00eda 19 \u2014 An Epic day"}, {"desbloqueado": false, "dia": 20, "fecha_desbloqueo": "2026-12-20", "mensaje": "Gracias por siempre estar y convertirte en hogar, TE AMO", "tipo": "texto", "titulo": "D\u00eda 20 \u2014 Simplemente gracias"}, {"desbloqueado": false, "dia": 21, "fecha_desbloqueo": "2026-12-21", "mensaje": "Seg\u00fan diferentes doctrinas el n\u00famero 10 representa un todo al unir la fuerza creadora del n\u00famero 1 con el potencial infinito y divino del n\u00famero 0, es por eso que si lo traemos a nosotros mi vida tiene un significado muy especial porque nos representa como ese equipo cuya fuerza y poder de manifestaci\u00f3n es tan grande que tiene la capacidad de crecer y tender al infinito en todas las \u00e1reas", "tipo": "texto", "titulo": "D\u00eda 21 \u2014 TE AMO"}, {"archivo": "assets/fotos/dia22.jpg", "desbloqueado": false, "dia": 22, "fecha_desbloqueo": "2026-12-22", "mensaje": "\u00bfQu\u00e9 ser\u00e1?", "tipo": "imagen", "titulo": "D\u00eda 22 \u2014 Hay algo para ti"}, {"archivo": "assets/fotos/dia23.jpg", "desbloqueado": false, "dia": 23, "fecha_desbloqueo": "2026-12-23", "mensaje": "Es casi Nochebuena, y Navidad s\u00edmbolo de sue\u00f1os, familia y donde la magia siempre estar\u00e1 presente -Happily ever after-", "tipo": "imagen", "titulo": "D\u00eda 23 \u2014 Casi Nochebuena"}, {"archivo": "assets/fotos/dia24.jpg", "desbloqueado": false, "dia": 24, "fecha_desbloqueo": "2026-12-24", "mensaje": "Llegamos al d\u00eda 24. Gracias por este a\u00f1o y por todo lo que viene. El arbolito de Navidad tiene algo para ti", "tipo": "imagen", "titulo": "D\u00eda 24 \u2014 Feliz Navidad"}];
+    const diasFallback = [{"archivo": "assets/fotos/dia01.jpg", "dia": 1, "fecha_desbloqueo": "2026-12-01", "mensaje": "Hoy empieza diciembre y quer\u00eda regalarte este espacio d\u00eda a d\u00eda. Gracias por estar.", "tipo": "imagen", "titulo": "D\u00eda 1 \u2014 Comienza la cuenta regresiva y que mejor que recordando nuestra primera foto"}, {"dia": 2, "fecha_desbloqueo": "2026-12-02", "mensaje": "Lo que m\u00e1s me gusta de nosotros est\u00e1 en los d\u00edas tranquilos y la sensaci\u00f3n de hogar al estar juntos.", "tipo": "texto", "titulo": "D\u00eda 2 \u2014 Simplemente nosotros"}, {"dia": 3, "fecha_desbloqueo": "2026-12-03", "mensaje": "A veces basta con un mensaje o una mirada tuya para alegrarme el d\u00eda por completo.", "tipo": "texto", "titulo": "D\u00eda 3 \u2014 Esc\u00fachame un segundo"}, {"archivo": "assets/fotos/dia04.jpg", "dia": 4, "fecha_desbloqueo": "2026-12-04", "mensaje": "Hay d\u00edas que quedan marcados en nuestro libro que marcan el fortalecimiento de nuestra historia", "tipo": "imagen", "titulo": "D\u00eda 4 \u2014 Momentos que unen"}, {"archivo": "assets/videos/dia05.mp4", "dia": 5, "fecha_desbloqueo": "2026-12-05", "mensaje": "Un instante que me llena de orgullo.", "tipo": "video", "titulo": "D\u00eda 5 \u2014 Cumpliendo sue\u00f1os"}, {"archivo": "assets/audios/dia06.mp3", "dia": 6, "fecha_desbloqueo": "2026-12-06", "mensaje": "Un audio corto para alegrarte el d\u00eda.", "tipo": "audio", "titulo": "D\u00eda 6 \u2014 Dale play"}, {"archivo": "assets/fotos/dia07.jpg", "dia": 7, "fecha_desbloqueo": "2026-12-07", "mensaje": "Hay detalles que quedan guardados en el coraz\u00f3n para siempre", "tipo": "imagen", "titulo": "D\u00eda 7 \u2014 Hoy te pienso"}, {"archivo": "assets/fotos/dia08.jpg", "dia": 8, "fecha_desbloqueo": "2026-12-08", "mensaje": "Otra de mis favoritas en la galer\u00eda. Nuestro primer fin de a\u00f1o juntos", "tipo": "imagen", "titulo": "D\u00eda 8 \u2014 Nuestra historia"}, {"archivo": "assets/fotos/dia09.jpg", "dia": 9, "fecha_desbloqueo": "2026-12-09", "mensaje": "El d\u00eda donde nuestros sue\u00f1os se iban materializando.", "tipo": "imagen", "titulo": "D\u00eda 9 \u2014 Cumpliendo un sue\u00f1o"}, {"archivo": "assets/videos/dia10.mp4", "dia": 10, "fecha_desbloqueo": "2026-12-10", "mensaje": "Hoy es un d\u00eda para celebrar 26 veces te amo, PD: hay un regalo para ti", "tipo": "video", "titulo": "D\u00eda 10 \u2014 Por siempre y para siempre"}, {"archivo": "assets/fotos/dia11.jpg", "dia": 11, "fecha_desbloqueo": "2026-12-11", "mensaje": "Vivir primeras veces a tu lado siempre ser\u00e1 un tesoro.", "tipo": "imagen", "titulo": "D\u00eda 11 \u2014 Un momento inolvidable"}, {"archivo": "assets/fotos/dia12.jpg", "dia": 12, "fecha_desbloqueo": "2026-12-12", "mensaje": "Camilo te invita a una cita donde la imaginaci\u00f3n puede volar", "tipo": "imagen", "titulo": "D\u00eda 12 \u2014 Una cita pendiente"}, {"archivo": "assets/audios/dia13.mp3", "dia": 13, "fecha_desbloqueo": "2026-12-13", "mensaje": "Ya vamos avanzando en diciembre y cada d\u00eda se siente m\u00e1s especial.", "tipo": "audio", "titulo": "D\u00eda 13 \u2014 Just listen"}, {"archivo": "assets/fotos/dia14.jpg", "dia": 14, "fecha_desbloqueo": "2026-12-14", "mensaje": "En tu d\u00eda de descanso, yo me encargo", "tipo": "imagen", "titulo": "D\u00eda 14 \u2014 T\u00fa no te muevas, yo me encargo"}, {"archivo": "assets/fotos/dia15.jpg", "dia": 15, "fecha_desbloqueo": "2026-12-15", "mensaje": "Eres la m\u00e1s hermosa del universo, siempre.", "tipo": "imagen", "titulo": "D\u00eda 15 \u2014 Simplemente me encantas"}, {"dia": 16, "fecha_desbloqueo": "2026-12-16", "mensaje": "Gracias por tu paciencia, tu cari\u00f1o y por hacer los d\u00edas m\u00e1s bonitos.", "tipo": "texto", "titulo": "D\u00eda 16 \u2014 Agradecimiento"}, {"archivo": "assets/fotos/dia17.jpg", "dia": 17, "fecha_desbloqueo": "2026-12-17", "mensaje": "Nunca puede faltar una cartita", "tipo": "imagen", "titulo": "D\u00eda 17 \u2014 Con amor"}, {"archivo": "assets/fotos/dia18.jpg", "dia": 18, "fecha_desbloqueo": "2026-12-18", "mensaje": "Una invitaci\u00f3n especial, un momento \u00fanico.", "tipo": "imagen", "titulo": "D\u00eda 18 \u2014 No faltes"}, {"archivo": "assets/fotos/dia19.jpg", "dia": 19, "fecha_desbloqueo": "2026-12-19", "mensaje": "Cumplir sue\u00f1os siempre ser\u00e1 \u00e9pico.", "tipo": "imagen", "titulo": "D\u00eda 19 \u2014 An Epic day"}, {"dia": 20, "fecha_desbloqueo": "2026-12-20", "mensaje": "Gracias por siempre estar y convertirte en hogar, TE AMO", "tipo": "texto", "titulo": "D\u00eda 20 \u2014 Simplemente gracias"}, {"dia": 21, "fecha_desbloqueo": "2026-12-21", "mensaje": "Seg\u00fan diferentes doctrinas el n\u00famero 10 representa un todo al unir la fuerza creadora del n\u00famero 1 con el potencial infinito y divino del n\u00famero 0, es por eso que si lo traemos a nosotros mi vida tiene un significado muy especial porque nos representa como ese equipo cuya fuerza y poder de manifestaci\u00f3n es tan grande que tiene la capacidad de crecer y tender al infinito en todas las \u00e1reas", "tipo": "texto", "titulo": "D\u00eda 21 \u2014 TE AMO"}, {"archivo": "assets/fotos/dia22.jpg", "dia": 22, "fecha_desbloqueo": "2026-12-22", "mensaje": "\u00bfQu\u00e9 ser\u00e1?", "tipo": "imagen", "titulo": "D\u00eda 22 \u2014 Hay algo para ti"}, {"archivo": "assets/fotos/dia23.jpg", "dia": 23, "fecha_desbloqueo": "2026-12-23", "mensaje": "Es casi Nochebuena, y Navidad s\u00edmbolo de sue\u00f1os, familia y donde la magia siempre estar\u00e1 presente -Happily ever after-", "tipo": "imagen", "titulo": "D\u00eda 23 \u2014 Casi Nochebuena"}, {"archivo": "assets/fotos/dia24.jpg", "dia": 24, "fecha_desbloqueo": "2026-12-24", "mensaje": "Llegamos al d\u00eda 24. Gracias por este a\u00f1o y por todo lo que viene. El arbolito de Navidad tiene algo para ti", "tipo": "imagen", "titulo": "D\u00eda 24 \u2014 Feliz Navidad"}];
     const grid = document.getElementById("grid-dias");
     const contadorEl = document.getElementById("contador-dias");
     const backdrop = document.getElementById("modal-backdrop");
@@ -350,8 +344,29 @@
     const btnCerrar = document.getElementById("btn-cerrar");
     const nieveCapa = document.getElementById("nieve-capa");
 
-    const desbloqueadosCount = diasData.filter((d) => d.desbloqueado).length;
-    contadorEl.textContent = `🎁 ${desbloqueadosCount} de ${diasData.length} sorpresas desbloqueadas`;
+    function obtenerFechaHoyBogota() {
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Bogota",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const y = partes.find((p) => p.type === "year")?.value || "";
+      const m = partes.find((p) => p.type === "month")?.value || "";
+      const d = partes.find((p) => p.type === "day")?.value || "";
+      return `${y}-${m}-${d}`;
+    }
+
+    function calcularEstadoDias(listaDias) {
+      const hoy = obtenerFechaHoyBogota();
+      return listaDias.map((item) => {
+        const desbloqueadoPorFecha = item.fecha_desbloqueo ? hoy >= item.fecha_desbloqueo : Boolean(item.desbloqueado);
+        return {
+          ...item,
+          desbloqueado: desbloqueadoPorFecha
+        };
+      });
+    }
 
     function etiquetaTipo(item) {
       if (!item.desbloqueado) return "🔒 Cerrado";
@@ -396,23 +411,46 @@
       if (media) media.pause();
     }
 
-    diasData.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `casilla ${item.desbloqueado ? "" : "bloqueada"}`;
-      btn.innerHTML = `
-        <div class="casilla-top">
-          <span class="dia-num">Día ${item.dia}</span>
-          <span class="insignia-tipo">${etiquetaTipo(item)}</span>
-        </div>
-        <span class="titulo-dia">${item.desbloqueado ? item.titulo : "Sorpresa por abrir"}</span>
-        <span class="estado">${item.desbloqueado ? "✨ Abrir detalle" : "⏳ Disponible el " + item.fecha_desbloqueo}</span>
-      `;
-      btn.addEventListener("click", () => abrirDia(item));
-      grid.appendChild(btn);
-    });
+    function renderizarCalendario(listaRaw) {
+      const diasData = calcularEstadoDias(listaRaw);
+      grid.innerHTML = "";
 
-    // Copos suaves en segundo plano
+      const desbloqueadosCount = diasData.filter((d) => d.desbloqueado).length;
+      contadorEl.textContent = `🎁 ${desbloqueadosCount} de ${diasData.length} sorpresas desbloqueadas`;
+
+      diasData.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `casilla ${item.desbloqueado ? "" : "bloqueada"}`;
+        btn.innerHTML = `
+          <div class="casilla-top">
+            <span class="dia-num">Día ${item.dia}</span>
+            <span class="insignia-tipo">${etiquetaTipo(item)}</span>
+          </div>
+          <span class="titulo-dia">${item.desbloqueado ? item.titulo : "Sorpresa por abrir"}</span>
+          <span class="estado">${item.desbloqueado ? "✨ Abrir detalle" : "⏳ Disponible el " + item.fecha_desbloqueo}</span>
+        `;
+        btn.addEventListener("click", () => abrirDia(item));
+        grid.appendChild(btn);
+      });
+    }
+
+    async function iniciar() {
+      try {
+        const resp = await fetch(`./data/dias.json?v=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (Array.isArray(json.dias)) {
+            renderizarCalendario(json.dias);
+            return;
+          }
+        }
+      } catch (_) {
+        // Si falla el fetch (por ejemplo al abrir file://), usa los datos embebidos
+      }
+      renderizarCalendario(diasFallback);
+    }
+
     const simbolosNieve = ["❄", "✦", "·"];
     for (let i = 0; i < 18; i++) {
       const copo = document.createElement("span");
@@ -429,6 +467,8 @@
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) cerrarModal();
     });
+
+    iniciar();
   </script>
 </body>
 </html>

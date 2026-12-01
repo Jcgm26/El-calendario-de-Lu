@@ -1,0 +1,192 @@
+{
+  "titulo": "El Calendario de Lu",
+  "dias": [
+    {
+      "dia": 1,
+      "titulo": "Día 1 — Comienza la cuenta regresiva y que mejor que recordando nuestra primera foto",
+      "fecha_desbloqueo": "2026-12-01",
+      "tipo": "imagen",
+      "mensaje": "Hoy empieza diciembre y quería regalarte este espacio día a día. Gracias por estar.",
+      "archivo": "assets/fotos/dia01.jpg"
+    },
+    {
+      "dia": 2,
+      "titulo": "Día 2 — Simplemente nosotros",
+      "fecha_desbloqueo": "2026-12-02",
+      "tipo": "texto",
+      "mensaje": "Lo que más me gusta de nosotros está en los días tranquilos y la sensación de hogar al estar juntos."
+    },
+    {
+      "dia": 3,
+      "titulo": "Día 3 — Escúchame un segundo",
+      "fecha_desbloqueo": "2026-12-03",
+      "tipo": "texto",
+      "mensaje": "A veces basta con un mensaje o una mirada tuya para alegrarme el día por completo."
+    },
+    {
+      "dia": 4,
+      "titulo": "Día 4 — Momentos que unen",
+      "fecha_desbloqueo": "2026-12-04",
+      "tipo": "imagen",
+      "mensaje": "Hay días que quedan marcados en nuestro libro que marcan el fortalecimiento de nuestra historia",
+      "archivo": "assets/fotos/dia04.jpg"
+    },
+    {
+      "dia": 5,
+      "titulo": "Día 5 — Cumpliendo sueños",
+      "fecha_desbloqueo": "2026-12-05",
+      "tipo": "video",
+      "mensaje": "Un instante que me llena de orgullo.",
+      "archivo": "assets/videos/dia05.mp4"
+    },
+    {
+      "dia": 6,
+      "titulo": "Día 6 — Dale play",
+      "fecha_desbloqueo": "2026-12-06",
+      "tipo": "audio",
+      "mensaje": "Un audio corto para alegrarte el día.",
+      "archivo": "assets/audios/dia06.mp3"
+    },
+    {
+      "dia": 7,
+      "titulo": "Día 7 — Hoy te pienso",
+      "fecha_desbloqueo": "2026-12-07",
+      "tipo": "imagen",
+      "mensaje": "Hay detalles que quedan guardados en el corazón para siempre",
+      "archivo": "assets/fotos/dia07.jpg"
+    },
+    {
+      "dia": 8,
+      "titulo": "Día 8 — Nuestra historia",
+      "fecha_desbloqueo": "2026-12-08",
+      "tipo": "imagen",
+      "mensaje": "Otra de mis favoritas en la galería. Nuestro primer fin de año juntos",
+      "archivo": "assets/fotos/dia08.jpg"
+    },
+    {
+      "dia": 9,
+      "titulo": "Día 9 — Cumpliendo un sueño",
+      "fecha_desbloqueo": "2026-12-09",
+      "tipo": "imagen",
+      "mensaje": "El día donde nuestros sueños se iban materializando.",
+      "archivo": "assets/fotos/dia09.jpg"
+    },
+    {
+      "dia": 10,
+      "titulo": "Día 10 — Por siempre y para siempre",
+      "fecha_desbloqueo": "2026-12-10",
+      "tipo": "video",
+      "mensaje": "Hoy es un día para celebrar 26 veces te amo, PD: hay un regalo para ti",
+      "archivo": "assets/videos/dia10.mp4"
+    },
+    {
+      "dia": 11,
+      "titulo": "Día 11 — Un momento inolvidable",
+      "fecha_desbloqueo": "2026-12-11",
+      "tipo": "imagen",
+      "mensaje": "Vivir primeras veces a tu lado siempre será un tesoro.",
+      "archivo": "assets/fotos/dia11.jpg"
+    },
+    {
+      "dia": 12,
+      "titulo": "Día 12 — Una cita pendiente",
+      "fecha_desbloqueo": "2026-12-12",
+      "tipo": "imagen",
+      "mensaje": "Camilo te invita a una cita donde la imaginación puede volar",
+      "archivo": "assets/fotos/dia12.jpg"
+    },
+    {
+      "dia": 13,
+      "titulo": "Día 13 — Just listen",
+      "fecha_desbloqueo": "2026-12-13",
+      "tipo": "audio",
+      "mensaje": "Ya vamos avanzando en diciembre y cada día se siente más especial.",
+      "archivo": "assets/audios/dia13.mp3"
+    },
+    {
+      "dia": 14,
+      "titulo": "Día 14 — Tú no te muevas, yo me encargo",
+      "fecha_desbloqueo": "2026-12-14",
+      "tipo": "imagen",
+      "mensaje": "En tu día de descanso, yo me encargo",
+      "archivo": "assets/fotos/dia14.jpg"
+    },
+    {
+      "dia": 15,
+      "titulo": "Día 15 — Simplemente me encantas",
+      "fecha_desbloqueo": "2026-12-15",
+      "tipo": "imagen",
+      "mensaje": "Eres la más hermosa del universo, siempre.",
+      "archivo": "assets/fotos/dia15.jpg"
+    },
+    {
+      "dia": 16,
+      "titulo": "Día 16 — Agradecimiento",
+      "fecha_desbloqueo": "2026-12-16",
+      "tipo": "texto",
+      "mensaje": "Gracias por tu paciencia, tu cariño y por hacer los días más bonitos."
+    },
+    {
+      "dia": 17,
+      "titulo": "Día 17 — Con amor",
+      "fecha_desbloqueo": "2026-12-17",
+      "tipo": "imagen",
+      "mensaje": "Nunca puede faltar una cartita",
+      "archivo": "assets/fotos/dia17.jpg"
+    },
+    {
+      "dia": 18,
+      "titulo": "Día 18 — No faltes",
+      "fecha_desbloqueo": "2026-12-18",
+      "tipo": "imagen",
+      "mensaje": "Una invitación especial, un momento único.",
+      "archivo": "assets/fotos/dia18.jpg"
+    },
+    {
+      "dia": 19,
+      "titulo": "Día 19 — An Epic day",
+      "fecha_desbloqueo": "2026-12-19",
+      "tipo": "imagen",
+      "mensaje": "Cumplir sueños siempre será épico.",
+      "archivo": "assets/fotos/dia19.jpg"
+    },
+    {
+      "dia": 20,
+      "titulo": "Día 20 — Simplemente gracias",
+      "fecha_desbloqueo": "2026-12-20",
+      "tipo": "texto",
+      "mensaje": "Gracias por siempre estar y convertirte en hogar, TE AMO"
+    },
+    {
+      "dia": 21,
+      "titulo": "Día 21 — TE AMO",
+      "fecha_desbloqueo": "2026-12-21",
+      "tipo": "texto",
+      "mensaje": "Según diferentes doctrinas el número 10 representa un todo al unir la fuerza creadora del número 1 con el potencial infinito y divino del número 0, es por eso que si lo traemos a nosotros mi vida tiene un significado muy especial porque nos representa como ese equipo cuya fuerza y poder de manifestación es tan grande que tiene la capacidad de crecer y tender al infinito en todas las áreas"
+    },
+    {
+      "dia": 22,
+      "titulo": "Día 22 — Hay algo para ti",
+      "fecha_desbloqueo": "2026-12-22",
+      "tipo": "imagen",
+      "mensaje": "¿Qué será?",
+      "archivo": "assets/fotos/dia22.jpg"
+    },
+    {
+      "dia": 23,
+      "titulo": "Día 23 — Casi Nochebuena",
+      "fecha_desbloqueo": "2026-12-23",
+      "tipo": "imagen",
+      "mensaje": "Es casi Nochebuena, y Navidad símbolo de sueños, familia y donde la magia siempre estará presente -Happily ever after-",
+      "archivo": "assets/fotos/dia23.jpg"
+    },
+    {
+      "dia": 24,
+      "titulo": "Día 24 — Feliz Navidad",
+      "fecha_desbloqueo": "2026-12-24",
+      "tipo": "imagen",
+      "mensaje": "Llegamos al día 24. Gracias por este año y por todo lo que viene. El arbolito de Navidad tiene algo para ti",
+      "archivo": "assets/fotos/dia24.jpg"
+    }
+  ]
+}

@@ -32,7 +32,6 @@
       overflow-x: hidden;
     }
 
-    /* Copos de nieve decorativos sin interferir con clics */
     .nieve-capa {
       position: fixed;
       inset: 0;
@@ -54,12 +53,8 @@
         transform: translateY(-24px) translateX(0) rotate(0deg);
         opacity: 0;
       }
-      15% {
-        opacity: 0.85;
-      }
-      85% {
-        opacity: 0.75;
-      }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
       100% {
         transform: translateY(105vh) translateX(22px) rotate(220deg);
         opacity: 0;
@@ -231,7 +226,6 @@
       font-weight: 600;
     }
 
-    /* Ventana modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -341,7 +335,7 @@
   </div>
 
   <script>
-    const diasData = {{ dias | tojson }};
+    const diasFallback = {{ dias | tojson }};
     const grid = document.getElementById("grid-dias");
     const contadorEl = document.getElementById("contador-dias");
     const backdrop = document.getElementById("modal-backdrop");
@@ -350,8 +344,29 @@
     const btnCerrar = document.getElementById("btn-cerrar");
     const nieveCapa = document.getElementById("nieve-capa");
 
-    const desbloqueadosCount = diasData.filter((d) => d.desbloqueado).length;
-    contadorEl.textContent = `🎁 ${desbloqueadosCount} de ${diasData.length} sorpresas desbloqueadas`;
+    function obtenerFechaHoyBogota() {
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Bogota",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const y = partes.find((p) => p.type === "year")?.value || "";
+      const m = partes.find((p) => p.type === "month")?.value || "";
+      const d = partes.find((p) => p.type === "day")?.value || "";
+      return `${y}-${m}-${d}`;
+    }
+
+    function calcularEstadoDias(listaDias) {
+      const hoy = obtenerFechaHoyBogota();
+      return listaDias.map((item) => {
+        const desbloqueadoPorFecha = item.fecha_desbloqueo ? hoy >= item.fecha_desbloqueo : Boolean(item.desbloqueado);
+        return {
+          ...item,
+          desbloqueado: desbloqueadoPorFecha
+        };
+      });
+    }
 
     function etiquetaTipo(item) {
       if (!item.desbloqueado) return "🔒 Cerrado";
@@ -396,23 +411,46 @@
       if (media) media.pause();
     }
 
-    diasData.forEach((item) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `casilla ${item.desbloqueado ? "" : "bloqueada"}`;
-      btn.innerHTML = `
-        <div class="casilla-top">
-          <span class="dia-num">Día ${item.dia}</span>
-          <span class="insignia-tipo">${etiquetaTipo(item)}</span>
-        </div>
-        <span class="titulo-dia">${item.desbloqueado ? item.titulo : "Sorpresa por abrir"}</span>
-        <span class="estado">${item.desbloqueado ? "✨ Abrir detalle" : "⏳ Disponible el " + item.fecha_desbloqueo}</span>
-      `;
-      btn.addEventListener("click", () => abrirDia(item));
-      grid.appendChild(btn);
-    });
+    function renderizarCalendario(listaRaw) {
+      const diasData = calcularEstadoDias(listaRaw);
+      grid.innerHTML = "";
 
-    // Copos suaves en segundo plano
+      const desbloqueadosCount = diasData.filter((d) => d.desbloqueado).length;
+      contadorEl.textContent = `🎁 ${desbloqueadosCount} de ${diasData.length} sorpresas desbloqueadas`;
+
+      diasData.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `casilla ${item.desbloqueado ? "" : "bloqueada"}`;
+        btn.innerHTML = `
+          <div class="casilla-top">
+            <span class="dia-num">Día ${item.dia}</span>
+            <span class="insignia-tipo">${etiquetaTipo(item)}</span>
+          </div>
+          <span class="titulo-dia">${item.desbloqueado ? item.titulo : "Sorpresa por abrir"}</span>
+          <span class="estado">${item.desbloqueado ? "✨ Abrir detalle" : "⏳ Disponible el " + item.fecha_desbloqueo}</span>
+        `;
+        btn.addEventListener("click", () => abrirDia(item));
+        grid.appendChild(btn);
+      });
+    }
+
+    async function iniciar() {
+      try {
+        const resp = await fetch(`./data/dias.json?v=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (Array.isArray(json.dias)) {
+            renderizarCalendario(json.dias);
+            return;
+          }
+        }
+      } catch (_) {
+        // Si falla el fetch (por ejemplo al abrir file://), usa los datos embebidos
+      }
+      renderizarCalendario(diasFallback);
+    }
+
     const simbolosNieve = ["❄", "✦", "·"];
     for (let i = 0; i < 18; i++) {
       const copo = document.createElement("span");
@@ -429,6 +467,8 @@
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) cerrarModal();
     });
+
+    iniciar();
   </script>
 </body>
 </html>
